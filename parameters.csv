@@ -1,0 +1,9 @@
+parameter,value
+R,10
+R2,20
+L,0.01
+C,0.000001
+f_min,100
+f_max,10000
+points,1000
+V_rms,1
