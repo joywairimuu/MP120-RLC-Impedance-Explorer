@@ -1,0 +1,302 @@
+\documentclass[12pt,a4paper]{report}
+
+% -------------------------------------------------
+% Packages and page layout
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\onehalfspacing
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% Clickable links in the PDF
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  citecolor=blue,
+  pdftitle={RLC Impedance and Resonance Explorer Project Report},
+  pdfauthor={Nyakoe Joy Wairimu}
+}
+
+% Python source-code formatting
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=8pt,
+  frame=single,
+  breaklines=true,
+  breakatwhitespace=false,
+  showstringspaces=false,
+  tabsize=4,
+  columns=fullflexible,
+  keepspaces=true,
+  captionpos=b
+}
+\lstset{style=pythonstyle}
+
+\newcommand{\githublink}[2]{\href{#1}{\texttt{#2}}}
+\newcommand{\projecturl}{https://github.com/joywairimuu/MP120-RLC-Impedance-Explorer}
+
+\begin{document}
+
+% -------------------------------------------------
+% Cover page
+% -------------------------------------------------
+\begin{titlepage}
+\centering
+\vspace*{18mm}
+{\Huge\bfseries RLC IMPEDANCE AND RESONANCE\\[3mm] EXPLORER\par}
+\vspace{8mm}
+{\LARGE\underline{PROJECT REPORT}\par}
+\vspace{22mm}
+\begin{flushleft}
+\large
+\textbf{COURSE:} FEE3 3131\par\vspace{8mm}
+\textbf{MODULE:} MODULE 1 -- THE IPOS CYCLE IN AN ENGINEERING TOOL\par\vspace{8mm}
+\textbf{PROJECT NUMBER:} MP 120\par\vspace{8mm}
+\textbf{STUDENT:} NYAKOE JOY WAIRIMU\par\vspace{8mm}
+\textbf{REGISTRATION NUMBER:} FEE3/151581/2026\par\vspace{8mm}
+\textbf{DEPARTMENT:} ELECTRICAL ENGINEERING\par\vspace{8mm}
+\textbf{DATE:} 21ST DECEMBER 2026\par
+\end{flushleft}
+\vfill
+\end{titlepage}
+
+% -------------------------------------------------
+% Front matter
+% -------------------------------------------------
+\pagenumbering{roman}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+This project describes a Python program designed to explore how the impedance and current of a series RLC circuit change with frequency. The program calculates inductive reactance, capacitive reactance, impedance, resonant frequency, quality factor, bandwidth, and current. It calculates how impedance and current vary with frequency, saves the results in a table, and generates graphs of impedance and current against frequency. At resonance, the inductive and capacitive reactances cancel each other, resulting in minimum impedance and maximum current for a fixed supply voltage. The project demonstrates how computer programming can be used to solve electrical engineering problems.
+
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+% -------------------------------------------------
+% Chapter 1: Introduction and background
+% -------------------------------------------------
+\chapter{Introduction}
+This report explores how the impedance and current of a series RLC circuit change with frequency. An RLC circuit consists of a resistor, an inductor, and a capacitor connected in series. Each component affects the flow of alternating current differently.
+
+Understanding these changes is important in electrical engineering because RLC circuits are used in applications such as radio tuning and frequency filtering. Calculating impedance manually at many frequencies can be time consuming. This project addresses that problem by using Python to automate the calculations and display the results graphically.
+
+The report covers the theory of RLC circuits, impedance, current, resonance, quality factor, and bandwidth. It also explains the program's design, input validation, calculations, and graphical outputs. Finally, it discusses the results and how resonance affects the circuit.
+
+\section{Background}
+RLC circuits have three main parts -- a resistor, an inductor, and a capacitor. In a series circuit, these parts are connected one after another.
+
+When alternating current (AC) flows through the circuit, the inductor and capacitor respond differently to changes in frequency. As frequency increases, the inductor's reactance increases, while the capacitor's reactance decreases.
+
+At a certain frequency, called the resonant frequency, these two reactances balance each other. At this point, the circuit has its lowest impedance and the highest current for a fixed supply voltage.
+
+RLC circuits are useful in radios and filters because they help select certain frequencies. Understanding resonance helps engineers design circuits that respond to the frequencies they want.
+
+% -------------------------------------------------
+% Chapter 2: Methodology
+% -------------------------------------------------
+\chapter{Methodology}
+This project uses Python and electrical formulas to study how a series RLC circuit behaves at different frequencies. The program follows the Input, Process, Output, and Storage (IPOS) cycle.
+
+\section{Input}
+The program reads the resistance, inductance, capacitance, voltage, and frequency range from the settings file \githublink{\projecturl/blob/main/Data/parameters.csv}{parameters.csv}. The sample settings used in the project are listed in Appendix~\ref{app:settings}.
+
+\section{Processing}
+The program checks that the input values are valid. It then uses electrical formulas to calculate reactance, impedance, current, resonant frequency, quality factor, and bandwidth. It also checks that the two resistance values used for the current comparison are different and that the number of frequency points is a whole number of at least two.
+
+\section{Output}
+The program displays the calculated results and produces two graphs. The impedance graph shows how impedance changes with frequency and is saved as \githublink{\projecturl/blob/main/Results/graphs/impedance_plot.png}{impedance\_plot.png}. The current graph shows how current changes with frequency for two resistance values and is saved as \githublink{\projecturl/blob/main/Results/graphs/current_plot.png}{current\_plot.png}. Both graphs mark the resonant frequency.
+
+\section{Storage}
+The program saves the calculated results in \githublink{\projecturl/blob/main/Results/rlc_results.csv}{rlc\_results.csv} and saves the graphs as image files. These files can be opened and used later. The Python source code is available as \githublink{\projecturl/blob/main/Code/mp120_rlc_explorer.py}{mp120\_rlc\_explorer.py}.
+
+% -------------------------------------------------
+% Chapter 3: Findings and discussion
+% -------------------------------------------------
+\chapter{Findings and Discussion}
+
+\section{Effect of Frequency on Impedance}
+The sample circuit uses an inductance of 10 mH, a capacitance of 1 $\mu$F, and a resistance of 10 $\Omega$.
+
+The resonant frequency is calculated using:
+\begin{equation}
+  f_0 = \frac{1}{2\pi\sqrt{LC}}.
+\end{equation}
+
+Substituting the given values:
+\begin{align*}
+  f_0 &= \frac{1}{2\pi\sqrt{0.010\times 0.000001}}\\
+      &\approx 1,591.5\ \text{Hz}.
+\end{align*}
+
+The graph in Figure~\ref{fig:impedance} shows how impedance changes with frequency. At resonance, the inductive and capacitive reactances balance each other, causing impedance to reach its lowest value of 10 $\Omega$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{assets/impedance_plot.png}
+  \caption{Impedance against frequency.}
+  \label{fig:impedance}
+\end{figure}
+
+The graph shows that impedance reaches its lowest value at the resonant frequency of approximately 1,591.5 Hz.
+
+\section{Effect of Frequency on Current}
+The project compares two resistance values, 10 $\Omega$ and 20 $\Omega$, using a fixed supply voltage of 1 V RMS. The RMS current is calculated using:
+\begin{equation}
+  I_{\mathrm{RMS}} = \frac{V_{\mathrm{RMS}}}{|Z|}.
+\end{equation}
+
+At resonance, the impedance is equal to the resistance. Therefore, for a supply voltage of 1 V RMS:
+\begin{align*}
+  I_{R=10\,\Omega} &= \frac{1}{10}=0.10\ \text{A},\\
+  I_{R=20\,\Omega} &= \frac{1}{20}=0.05\ \text{A}.
+\end{align*}
+
+The results show that doubling the resistance reduces the maximum current by half. Figure~\ref{fig:current} compares the current response for the two resistance values across the selected frequency range.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{assets/current_plot.png}
+  \caption{Current against frequency for resistance values of 10 $\Omega$ and 20 $\Omega$.}
+  \label{fig:current}
+\end{figure}
+
+\section{Discussion and Analysis}
+The results show that frequency affects both impedance and current in a series RLC circuit. As frequency increases, inductive reactance increases while capacitive reactance decreases. The formulas used to calculate the reactances are:
+\begin{align}
+  X_L &= 2\pi fL,\\
+  X_C &= \frac{1}{2\pi fC}.
+\end{align}
+The impedance is calculated using:
+\begin{equation}
+  |Z| = \sqrt{R^2+(X_L-X_C)^2}.
+\end{equation}
+
+At resonance, the two reactances are equal and cancel each other. The impedance then reaches its lowest value. For $L=0.010$ H and $C=0.000001$ F, the resonant frequency is approximately 1,591.5 Hz.
+
+The quality factor is calculated using:
+\begin{equation}
+  Q=\frac{\sqrt{L/C}}{R}.
+\end{equation}
+The quality factor is 10 for $R=10\,\Omega$ and 5 for $R=20\,\Omega$.
+
+Bandwidth is calculated using:
+\begin{equation}
+  BW=\frac{R}{2\pi L}.
+\end{equation}
+The bandwidth is approximately 159.15 Hz for $R=10\,\Omega$ and 318.31 Hz for $R=20\,\Omega$.
+
+These results show that a lower resistance gives a higher current and a narrower bandwidth. A higher resistance gives a lower current and a wider bandwidth. Overall, the project shows how resistance affects the performance of a series RLC circuit. This is useful in radio tuning and frequency filters, where selecting the right range of frequencies is important. The Python program makes these relationships easier to understand by calculating and displaying the results. Real circuits may give slightly different results because actual components have internal losses and small changes in their values.
+
+% -------------------------------------------------
+% Chapter 4: Conclusion and recommendations
+% -------------------------------------------------
+\chapter{Conclusion}
+This project showed how frequency affects impedance and current in a series RLC circuit. The resonant frequency was approximately 1,591.5 Hz. At this frequency, the inductive and capacitive reactances balanced each other, giving the lowest impedance and the highest current.
+
+With a supply voltage of 1 V RMS, the maximum current was 0.10 A for a resistance of 10 $\Omega$ and 0.05 A for a resistance of 20 $\Omega$. The results also showed that higher resistance increases bandwidth and reduces the quality factor.
+
+The Python program made it easier to calculate and compare these results across different frequencies. The project helped explain how resistance affects the current and frequency range of an RLC circuit. This knowledge is useful in designing radio tuning circuits and frequency filters.
+
+\section{Recommendations}
+The following recommendations can help improve the project:
+\begin{enumerate}[label=\arabic*)]
+  \item Use a lower resistance when a higher current and narrower bandwidth are needed. The 10 $\Omega$ setting produced a higher maximum current than the 20 $\Omega$ setting.
+  \item Compare more resistance values in the Python program. This would help show how resistance affects current, quality factor, and bandwidth.
+  \item Improve the program by allowing the user to enter different values of resistance, inductance, and capacitance. This would make the program useful for exploring more RLC circuits.
+\end{enumerate}
+
+% -------------------------------------------------
+% References
+% -------------------------------------------------
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
+\begin{enumerate}
+  \item OpenStax. \textit{College Physics 2e}. Section 23.12 -- RLC Series AC Circuits.
+  \item OpenStax. \textit{University Physics Volume 2}. Section 15.5 -- Resonance in an AC Circuit.
+  \item Lenovo. \textit{The Complete Guide to Input, Process, Output, and Storage in Computing}.
+\end{enumerate}
+
+% -------------------------------------------------
+% Appendices
+% -------------------------------------------------
+\appendix
+\chapter{Python Source Code}
+The complete Python source code used in this project is included below. It is also available on GitHub as \githublink{\projecturl/blob/main/Code/mp120_rlc_explorer.py}{mp120\_rlc\_explorer.py}.
+
+\lstinputlisting[caption={Python program for the RLC impedance and resonance explorer.},label={lst:source}]{mp120_rlc_explorer.py}
+
+\chapter{Sample Input File}
+\label{app:settings}
+The program uses the following settings in \githublink{\projecturl/blob/main/Data/parameters.csv}{parameters.csv}.
+
+\begin{table}[H]
+\centering
+\caption{Sample input parameters used by the program.}
+\label{tab:parameters}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value}\\
+\midrule
+Resistance ($R$) & 10 $\Omega$\\
+Second resistance ($R_2$) & 20 $\Omega$\\
+Inductance ($L$) & 0.01 H\\
+Capacitance ($C$) & 0.000001 F\\
+Minimum frequency & 100 Hz\\
+Maximum frequency & 10,000 Hz\\
+Frequency points & 1,000\\
+Supply voltage & 1 V RMS\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Testing and Validation}
+The program was tested to check whether it could identify invalid inputs. Each value was changed one at a time while the other values remained valid. The program was expected to display an error when an invalid value was entered.
+
+\section{Test 1 -- Resistance equal to zero}
+The resistance was changed to 0 $\Omega$. The program displayed an error because resistance must be greater than zero. The test passed.
+\begin{figure}[H]\centering\includegraphics[width=0.60\textwidth]{assets/validation_test1.jpeg}\caption{Error shown when $R=0$.}\end{figure}
+
+\section{Test 2 -- Minimum frequency equal to zero}
+The minimum frequency was changed to 0 Hz. The program rejected the value because the frequency range must start above zero for the logarithmic graph. The test passed.
+\begin{figure}[H]\centering\includegraphics[width=0.60\textwidth]{assets/validation_test2.jpeg}\caption{Error shown when $f_{\min}=0$.}\end{figure}
+
+\section{Test 3 -- Inductance equal to zero}
+The inductance was changed to zero. The program displayed an error because inductance must be greater than zero. The test passed.
+\begin{figure}[H]\centering\includegraphics[width=0.60\textwidth]{assets/validation_test3.jpeg}\caption{Error shown when $L=0$.}\end{figure}
+
+\section{Test 4 -- Negative capacitance}
+The capacitance was changed to a negative value. The program rejected the value because capacitance must be positive. The test passed.
+\begin{figure}[H]\centering\includegraphics[width=0.60\textwidth]{assets/validation_test4.jpeg}\caption{Error shown when capacitance is negative.}\end{figure}
+
+\section{Test 5 -- Equal frequency limits}
+The maximum frequency was set equal to the minimum frequency. The program displayed an error because the maximum frequency must be greater than the minimum frequency. The test passed.
+\begin{figure}[H]\centering\includegraphics[width=0.60\textwidth]{assets/validation_test5.jpeg}\caption{Error shown when $f_{\max}=f_{\min}$.}\end{figure}
+
+\section{Test 6 -- Invalid number of frequency points}
+The number of frequency points was changed to 1. The program rejected the value because at least two points are required. The test passed.
+\begin{figure}[H]\centering\includegraphics[width=0.60\textwidth]{assets/validation_test6.jpeg}\caption{Error shown when the number of frequency points is 1.}\end{figure}
+
+After testing, the original input values were restored.
+
+\end{document}
